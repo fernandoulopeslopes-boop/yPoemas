@@ -54,7 +54,12 @@ from akros_motor import gerar_akros, AkrosError
 try:
     from ponte_ola_openai import gerar_analise_ola as gerar_analise_ola_real
 except Exception:
-    gerar_analise_ola_real = None
+    gerar_anali
+#Compatibilidade das portas históricas ypo_*.py / yPoemas.py.
+def start_machina(app_variant="local"):
+    return main(app_variant)
+    
+se_ola_real = None
 
 livros_list = [
     "todos os temas", "livro vivo", "poemas", "jocosos", "ensaios", "variações",
@@ -6276,12 +6281,6 @@ def main(app_variant="local"):
                         st.session_state.get("take", 0) + 1,
                         len(load_temas(current_book)),
                     )
-
- Compatibilidade das portas históricas ypo_*.py / yPoemas.py.
-def start_machina(app_variant="local"):
-    return main(app_variant)
-
-
                 if st.session_state.pop("translation_notice", False):
                     st.caption("Tradução temporariamente indisponível; o texto original foi preservado.")
                 render_sidebar_context_image(chosen_id)
