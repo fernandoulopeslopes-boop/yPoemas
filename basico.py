@@ -6277,6 +6277,11 @@ def main(app_variant="local"):
                         len(load_temas(current_book)),
                     )
 
+ Compatibilidade das portas históricas ypo_*.py / yPoemas.py.
+def start_machina(app_variant="local"):
+    return main(app_variant)
+
+
                 if st.session_state.pop("translation_notice", False):
                     st.caption("Tradução temporariamente indisponível; o texto original foi preservado.")
                 render_sidebar_context_image(chosen_id)
